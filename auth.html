@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Voltar ao Keynor</title>
+<style>body{font:17px/1.5 system-ui;background:#101321;color:#f4efff;margin:0;padding:36px}main{max-width:480px;margin:10vh auto}a{display:inline-block;padding:12px 20px;background:#d6baff;color:#231739;border-radius:12px;text-decoration:none;font-weight:bold}</style>
+<main><h1>Voltar ao Keynor</h1><p id="message">Use o botão abaixo para concluir o login no aplicativo Android.</p><a id="open" hidden>Abrir o Keynor</a></main>
+<script>
+  const query = new URLSearchParams(location.hash.slice(1));
+  new URLSearchParams(location.search).forEach((value, key) => query.set(key, value));
+  const params = new URLSearchParams();
+  for (const key of ['code', 'error', 'error_code', 'error_description']) {
+    const value = query.get(key);
+    if (value) params.set(key, value);
+  }
+  if (params.has('code') || params.has('error') || params.has('error_code')) {
+    history.replaceState(null, '', location.pathname);
+    const open = document.querySelector('#open');
+    open.href = 'intent://auth?' + params.toString() + '#Intent;scheme=com.keynor;package=com.keynor;end';
+    open.hidden = false;
+  } else {
+    document.querySelector('#message').textContent = 'Inicie o login com Google pela aba Conta no aplicativo Keynor.';
+  }
+</script>
+</html>
